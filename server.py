@@ -223,8 +223,9 @@ def create_app_with_middleware():
         allow_credentials=True,
         allow_methods=["*"],  # Allow all methods
         allow_headers=["*"],  # Allow all headers
+        expose_headers=["mcp-session-id"],  # Expose custom headers to browser
     )
-    logger.info("✅ Added CORS middleware (allow all origins)")
+    logger.info("✅ Added CORS middleware (allow all origins, expose mcp-session-id)")
     
     # Add D402 payment middleware with extracted configs
     app.add_middleware(
